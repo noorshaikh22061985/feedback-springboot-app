@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Customer Feedback</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+  <h1>Customer Feedback</h1>
+
+  <form th:action="@{/feedback}" th:object="${feedback}" method="post">
+    <div>
+      <label for="name">Name*</label>
+      <input type="text" id="name" th:field="*{name}" />
+      <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+    </div>
+
+    <div>
+      <label for="email">Email</label>
+      <input type="email" id="email" th:field="*{email}" />
+      <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+    </div>
+
+    
+
+    <div>
+      <label for="comments">Comments</label>
+      <textarea id="comments" th:field="*{comments}" rows="5"></textarea>
+      <div th:if="${#fields.hasErrors('comments')}" th:errors="*{comments}"></div>
+    </div>
+
+    <div>
+      <button type="submit">Send Feedback</button>
+      <a th:href="@{/feedback/list}">View All Feedback</a>
+    </div>
+  </form>
+</body>
+</html>

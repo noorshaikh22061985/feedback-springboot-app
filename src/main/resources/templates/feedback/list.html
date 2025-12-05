@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feedback List</title>
+</head>
+<body>
+  <h1>All Feedback</h1>
+  <a th:href="@{/feedback/new}">New Feedback</a>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Rating</th><th>Comments</th><th>Created</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="fb : ${feedbacks}">
+        <td th:text="${fb.id}">1</td>
+        <td th:text="${fb.name}">Name</td>
+        <td th:text="${fb.email}">email@example.com</td>
+     
+        <td th:text="${fb.comments}">Good</td>
+        <td th:text="${fb.createdAt}">2025-01-01</td>
+        <td>
+          <form th:action="@{/feedback/delete/{id}(id=${fb.id})}" method="post" style="display:inline">
+            <button type="submit" onclick="return confirm('Delete?')">Delete</button>
+			<a th:href="@{/feedback/logout}">Logout</a>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

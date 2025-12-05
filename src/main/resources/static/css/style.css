@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+label { display: block; margin-top: 8px; }
+input, textarea, select { width: 300px; padding: 6px; }
+div { margin-bottom: 10px; }
+.error { color: red; }
+table { margin-top: 12px; border-collapse: collapse; }
+th, td { padding: 8px; }
